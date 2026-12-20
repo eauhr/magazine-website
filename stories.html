@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stories | NOUR</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="stories-page">
+    <div class="main-container">
+        <header class="header-container">
+            <h1 class="site-logo">NOUR</h1>
+        </header>
+
+        <nav class="fixed-nav on-paper" aria-label="Primary navigation">
+            <a href="index.html" class="nav-pill">HOME</a>
+            <a href="stories.html" class="nav-pill is-active" aria-current="page">STORIES</a>
+            <a href="store.html" class="nav-pill">STORE</a>
+            <a href="about.html" class="nav-pill">ABOUT</a>
+        </nav>
+
+        <main class="stories-content">
+            <div class="archive-heading">
+                <h2>Stories</h2>
+                <p>People, ideas, and culture in focus.</p>
+            </div>
+
+            <form class="story-filters" aria-label="Filter stories">
+                <div class="filter-field">
+                    <label for="category-filter">Category</label>
+                    <select id="category-filter" name="category">
+                        <option value="all">All categories</option>
+                        <option value="culture">Culture</option>
+                        <option value="design">Design</option>
+                        <option value="interviews">Interviews</option>
+                        <option value="people">People</option>
+                        <option value="style">Style</option>
+                        <option value="technology">Technology</option>
+                    </select>
+                </div>
+                <div class="filter-field">
+                    <label for="year-filter">Year</label>
+                    <select id="year-filter" name="year">
+                        <option value="all">All years</option>
+                        <option value="2026">2026</option>
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                    </select>
+                </div>
+                <p class="filter-count" id="filter-count" role="status" aria-live="polite"></p>
+            </form>
+
+            <section class="story-archive-grid" aria-label="All NOUR stories">
+                <article class="archive-story" id="story-01" data-category="culture" data-year="2026">
+                    <a class="story-image-link" href="#story-01" aria-label="Story image placeholder"><figure class="story-photo" aria-label="Photo placeholder"></figure></a>
+                    <div class="story-copy"><p class="story-meta">Culture · 2026</p><h3>Finding a new point of view</h3><p class="story-summary">A conversation about creativity, identity, and the places that change how we see the world.</p></div>
+                </article>
+                <article class="archive-story" id="story-02" data-category="people" data-year="2026">
+                    <a class="story-image-link" href="#story-02" aria-label="Story image placeholder"><figure class="story-photo" aria-label="Photo placeholder"></figure></a>
+                    <div class="story-copy"><p class="story-meta">People · 2026</p><h3>The art of becoming</h3><p class="story-summary">An artist reflects on reinvention, self-expression, and making space for change.</p></div>
+                </article>
+                <article class="archive-story" id="story-03" data-category="design" data-year="2026">
+                    <a class="story-image-link" href="#story-03" aria-label="Story image placeholder"><figure class="story-photo" aria-label="Photo placeholder"></figure></a>
+                    <div class="story-copy"><p class="story-meta">Design · 2026</p><h3>A different shape of fashion</h3><p class="story-summary">New designers are changing the way familiar materials move, fit, and feel.</p></div>
+                </article>
+                <article class="archive-story" id="story-04" data-category="style" data-year="2025">
+                    <a class="story-image-link" href="#story-04" aria-label="Story image placeholder"><figure class="story-photo" aria-label="Photo placeholder"></figure></a>
+                    <div class="story-copy"><p class="story-meta">Style · 2025</p><h3>Details that tell a story</h3><p class="story-summary">A closer look at the small choices that give everyday pieces a point of view.</p></div>
+                </article>
+                <article class="archive-story" id="story-05" data-category="culture" data-year="2025">
+                    <a class="story-image-link" href="#story-05" aria-label="Story image placeholder"><figure class="story-photo" aria-label="Photo placeholder"></figure></a>
+                    <div class="story-copy"><p class="story-meta">Culture · 2025</p><h3>Where ideas come together</h3><p class="story-summary">Inside the creative communities building new ways to meet and collaborate.</p></div>
+                </article>
+                <article class="archive-story" id="story-06" data-category="technology" data-year="2025">
+                    <a class="story-image-link" href="#story-06" aria-label="Story image placeholder"><figure class="story-photo" aria-label="Photo placeholder"></figure></a>
+                    <div class="story-copy"><p class="story-meta">Technology · 2025</p><h3>Making room for better tools</h3><p class="story-summary">Designers consider how emerging tools can support more thoughtful creative work.</p></div>
+                </article>
+                <article class="archive-story" id="story-07" data-category="interviews" data-year="2024">
+                    <a class="story-image-link" href="#story-07" aria-label="Story image placeholder"><figure class="story-photo" aria-label="Photo placeholder"></figure></a>
+                    <div class="story-copy"><p class="story-meta">Interviews · 2024</p><h3>In conversation with a new generation</h3><p class="story-summary">A conversation about ambition, experimentation, and learning to trust an idea.</p></div>
+                </article>
+                <article class="archive-story" id="story-08" data-category="design" data-year="2024">
+                    <a class="story-image-link" href="#story-08" aria-label="Story image placeholder"><figure class="story-photo" aria-label="Photo placeholder"></figure></a>
+                    <div class="story-copy"><p class="story-meta">Design · 2024</p><h3>Looking closer at the everyday</h3><p class="story-summary">How paying attention to ordinary places can lead to unexpected creative ideas.</p></div>
+                </article>
+            </section>
+        </main>
+
+        <footer class="site-footer on-paper">
+            <span>© 2026 NOUR. All rights reserved.</span>
+            <div><span>Instagram</span><a href="terms.html">Terms</a></div>
+        </footer>
+    </div>
+
+    <script>
+        const categoryFilter = document.querySelector('#category-filter');
+        const yearFilter = document.querySelector('#year-filter');
+        const stories = [...document.querySelectorAll('.archive-story')];
+        const resultCount = document.querySelector('#filter-count');
+
+        function filterStories() {
+            const category = categoryFilter.value;
+            const year = yearFilter.value;
+            let visibleCount = 0;
+
+            stories.forEach((story) => {
+                const matchesCategory = category === 'all' || story.dataset.category === category;
+                const matchesYear = year === 'all' || story.dataset.year === year;
+                const isVisible = matchesCategory && matchesYear;
+                story.hidden = !isVisible;
+                if (isVisible) visibleCount += 1;
+            });
+
+            resultCount.textContent = `${visibleCount} stories`;
+        }
+
+        categoryFilter.addEventListener('change', filterStories);
+        yearFilter.addEventListener('change', filterStories);
+        filterStories();
+    </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOUR | Digital Magazine</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="home-page">
+    <div class="main-container">
+        <header class="header-container">
+            <h1 class="site-logo">NOUR</h1>
+        </header>
+
+        <nav class="fixed-nav on-image" aria-label="Primary navigation">
+            <a href="index.html" class="nav-pill is-active" aria-current="page">HOME</a>
+            <a href="stories.html" class="nav-pill">STORIES</a>
+            <a href="store.html" class="nav-pill">STORE</a>
+            <a href="about.html" class="nav-pill">ABOUT</a>
+        </nav>
+
+        <main class="home-content">
+            <section class="video-feature" aria-label="Featured video placeholder">
+                <div class="video-placeholder" role="img" aria-label="Black placeholder for the featured video"></div>
+            </section>
+
+            <section class="latest-section" aria-labelledby="latest-title">
+                <div class="home-section-heading">
+                    <h2 id="latest-title">Latest Stories</h2>
+                    <a href="stories.html">View all stories</a>
+                </div>
+
+                <div class="latest-layout">
+                    <article class="lead-story">
+                        <a class="story-image-link" href="stories.html#story-01" aria-label="Read Finding a new point of view">
+                            <figure class="story-photo story-photo-lead" aria-label="Photo placeholder"></figure>
+                        </a>
+                        <div class="story-copy">
+                            <p class="story-meta">Culture · 2026</p>
+                            <h3><a href="stories.html#story-01">Finding a new point of view</a></h3>
+                            <p class="story-summary">A conversation about creativity, identity, and the places that change how we see the world.</p>
+                        </div>
+                    </article>
+
+                    <div class="recent-story-grid">
+                        <article class="recent-story">
+                            <a class="story-image-link" href="stories.html#story-02" aria-label="Read The art of becoming"><figure class="story-photo" aria-label="Photo placeholder"></figure></a>
+                            <div class="story-copy">
+                                <p class="story-meta">People · 2026</p>
+                                <h3><a href="stories.html#story-02">The art of becoming</a></h3>
+                            </div>
+                        </article>
+                        <article class="recent-story">
+                            <a class="story-image-link" href="stories.html#story-03" aria-label="Read A different shape of fashion"><figure class="story-photo" aria-label="Photo placeholder"></figure></a>
+                            <div class="story-copy">
+                                <p class="story-meta">Design · 2026</p>
+                                <h3><a href="stories.html#story-03">A different shape of fashion</a></h3>
+                            </div>
+                        </article>
+                        <article class="recent-story">
+                            <a class="story-image-link" href="stories.html#story-04" aria-label="Read Details that tell a story"><figure class="story-photo" aria-label="Photo placeholder"></figure></a>
+                            <div class="story-copy">
+                                <p class="story-meta">Style · 2025</p>
+                                <h3><a href="stories.html#story-04">Details that tell a story</a></h3>
+                            </div>
+                        </article>
+                        <article class="recent-story">
+                            <a class="story-image-link" href="stories.html#story-05" aria-label="Read Where ideas come together"><figure class="story-photo" aria-label="Photo placeholder"></figure></a>
+                            <div class="story-copy">
+                                <p class="story-meta">Culture · 2025</p>
+                                <h3><a href="stories.html#story-05">Where ideas come together</a></h3>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer on-image">
+            <span>© 2026 NOUR. All rights reserved.</span>
+            <div><span>Instagram</span><a href="terms.html">Terms</a></div>
+        </footer>
+    </div>
+    <script>
+        const nav = document.querySelector('.fixed-nav');
+        const footer = document.querySelector('.site-footer');
+        window.addEventListener('scroll', () => {
+            const isScrolled = window.scrollY > 80;
+            nav.classList.toggle('on-paper', isScrolled);
+            nav.classList.toggle('on-image', !isScrolled);
+            footer.classList.toggle('on-paper', isScrolled);
+            footer.classList.toggle('on-image', !isScrolled);
+            document.body.classList.toggle('is-scrolled', isScrolled);
+        }, { passive: true });
+    </script>
+</body>
+</html>
